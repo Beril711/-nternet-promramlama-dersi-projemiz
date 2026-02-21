@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasta Yönetimi — Web Projesi Şeması</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --card: #111827;
+    --border: #1e2d4a;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --done: #10b981;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-image: radial-gradient(ellipse at 20% 10%, rgba(59,130,246,0.08) 0%, transparent 50%),
+                      radial-gradient(ellipse at 80% 80%, rgba(6,182,212,0.06) 0%, transparent 50%);
+  }
+  header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #e2e8f0, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+  }
+  .tech-pills {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent2);
+  }
+
+  .arch-section {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .arch-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 600px) { .arch-grid { grid-template-columns: 1fr; } }
+  .arch-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .arch-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .arch-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .arch-box ul li {
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .arch-box ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+  }
+
+  .flow-section {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+  }
+  .flow-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .flow-steps {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .flow-step {
+    text-align: center;
+    flex: 0 0 auto;
+    width: 120px;
+  }
+  .flow-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+  .flow-step p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .flow-arrow {
+    flex: 0 0 30px;
+    text-align: center;
+    padding-top: 20px;
+    color: var(--accent);
+    font-size: 20px;
+  }
+
+  /* Sections Grid */
+  .sections-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .sections-container h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .section-card:hover { border-color: var(--accent); }
+  .section-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+  }
+  .section-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .section-tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .task {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 4px 8px;
+    background: rgba(59,130,246,0.06);
+    border-radius: 6px;
+    border-left: 2px solid var(--accent);
+    line-height: 1.4;
+  }
+  .duration-tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--accent2);
+    background: rgba(6,182,212,0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">🌐 İnternet Programlama Dersi</div>
+  <h1>Hasta Yönetim Sistemi<br>Web Projesi Şeması</h1>
+  <p class="subtitle">Django REST Framework + Next.js · 14 Video Bölümü</p>
+  <div class="tech-pills">
+    <span class="pill">Python 3.12</span>
+    <span class="pill">Django 5</span>
+    <span class="pill">DRF</span>
+    <span class="pill">Next.js 14</span>
+    <span class="pill">PostgreSQL</span>
+    <span class="pill">JWT Auth</span>
+    <span class="pill">Google Maps API</span>
+    <span class="pill">AI Symptom API</span>
+  </div>
+</header>
+
+<!-- Mimari -->
+<div class="arch-section">
+  <h2>🏗️ Sistem Mimarisi</h2>
+  <div class="arch-grid">
+    <div class="arch-box">
+      <h3>Backend — Django</h3>
+      <ul>
+        <li>Django REST Framework ile RESTful API</li>
+        <li>JWT token tabanlı kimlik doğrulama</li>
+        <li>PostgreSQL veritabanı</li>
+        <li>Celery + Redis ile async görevler</li>
+        <li>Swagger / drf-spectacular ile API dökümantasyonu</li>
+        <li>Django Admin paneli (yönetim)</li>
+      </ul>
+    </div>
+    <div class="arch-box">
+      <h3>Frontend — Next.js</h3>
+      <ul>
+        <li>App Router yapısı (Next.js 14)</li>
+        <li>Tailwind CSS ile modern arayüz</li>
+        <li>Server & Client Components hibrit yapı</li>
+        <li>Axios ile API entegrasyonu</li>
+        <li>Google Maps JavaScript API</li>
+        <li>React Query ile state yönetimi</li>
+      </ul>
+    </div>
+    <div class="arch-box">
+      <h3>Veritabanı Modelleri</h3>
+      <ul>
+        <li>User (hastalar + doktorlar)</li>
+        <li>SymptomQuery (şikayet kayıtları)</li>
+        <li>Department (bölümler)</li>
+        <li>Hospital (hastane bilgileri)</li>
+        <li>Appointment (randevular)</li>
+        <li>Notification (bildirimler)</li>
+      </ul>
+    </div>
+    <div class="arch-box">
+      <h3>Dış Servisler</h3>
+      <ul>
+        <li>Google Maps / Places API (hastane konumu)</li>
+        <li>OpenAI / Gemini API (belirti analizi)</li>
+        <li>SMTP / SendGrid (e-posta bildirimi)</li>
+        <li>Cloudinary (görsel yükleme)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Kullanıcı Akışı -->
+<div class="flow-section">
+  <h2>👤 Kullanıcı Akış Diyagramı</h2>
+  <div class="flow-steps">
+    <div class="flow-step"><div class="flow-icon">📝</div><p>Şikayet Girişi</p></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="flow-icon">🤖</div><p>AI Analiz</p></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="flow-icon">🏥</div><p>Bölüm Önerisi</p></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="flow-icon">📍</div><p>Yakın Hastane</p></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="flow-icon">📅</div><p>Randevu Al</p></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="flow-icon">🔔</div><p>Bildirim</p></div>
+  </div>
+</div>
+
+<!-- 14 Bölüm -->
+<div class="sections-container">
+  <h2>📹 14 Video Bölümü — Görev Dağılımı</h2>
+  <div class="sections-grid">
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 01</div>
+      <div class="section-title">Proje Tanıtımı & Ortam Kurulumu</div>
+      <div class="section-desc">Projenin genel yapısı, teknoloji seçimleri ve geliştirme ortamının hazırlanması.</div>
+      <div class="section-tasks">
+        <div class="task">Django + DRF kurulumu, sanal ortam</div>
+        <div class="task">Next.js 14 proje oluşturma</div>
+        <div class="task">PostgreSQL bağlantısı, .env ayarları</div>
+        <div class="task">Git reposu & proje klasör yapısı</div>
+      </div>
+      <span class="duration-tag">~20 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 02</div>
+      <div class="section-title">Veritabanı Tasarımı & Django Modelleri</div>
+      <div class="section-desc">Tüm modellerin tasarlanması, ilişkilerin kurulması ve migration süreçleri.</div>
+      <div class="section-tasks">
+        <div class="task">User, Hospital, Department modelleri</div>
+        <div class="task">Appointment, SymptomQuery modelleri</div>
+        <div class="task">makemigrations / migrate</div>
+        <div class="task">Django Admin'e kayıt</div>
+      </div>
+      <span class="duration-tag">~25 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 03</div>
+      <div class="section-title">JWT Kimlik Doğrulama API'si</div>
+      <div class="section-desc">Kullanıcı kayıt, giriş, token yenileme ve profil endpoint'leri.</div>
+      <div class="section-tasks">
+        <div class="task">simplejwt entegrasyonu</div>
+        <div class="task">Register / Login / Logout API</div>
+        <div class="task">Token refresh endpoint</div>
+        <div class="task">Kullanıcı profil API'si</div>
+      </div>
+      <span class="duration-tag">~25 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 04</div>
+      <div class="section-title">Next.js Auth Sayfaları (Kayıt / Giriş)</div>
+      <div class="section-desc">Modern, temiz kayıt ve giriş formları; JWT token yönetimi frontend tarafında.</div>
+      <div class="section-tasks">
+        <div class="task">Login & Register sayfaları tasarımı</div>
+        <div class="task">Axios ile API bağlantısı</div>
+        <div class="task">LocalStorage / cookie token saklama</div>
+        <div class="task">Auth middleware (korumalı route'lar)</div>
+      </div>
+      <span class="duration-tag">~25 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 05</div>
+      <div class="section-title">Belirti Giriş & AI Analiz Modülü (Backend)</div>
+      <div class="section-desc">Kullanıcının yazdığı şikayeti AI ile analiz edip bölüm öneren API endpoint'i.</div>
+      <div class="section-tasks">
+        <div class="task">SymptomQuery model & serializer</div>
+        <div class="task">OpenAI / Gemini API entegrasyonu</div>
+        <div class="task">Bölüm eşleştirme algoritması</div>
+        <div class="task">Analiz sonucu dönen API endpoint</div>
+      </div>
+      <span class="duration-tag">~30 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 06</div>
+      <div class="section-title">Belirti Giriş Ekranı (Frontend)</div>
+      <div class="section-desc">Kullanıcının şikayetini yazacağı akıllı, modern arayüz sayfası.</div>
+      <div class="section-tasks">
+        <div class="task">Belirti giriş formu tasarımı</div>
+        <div class="task">AI analiz loading animasyonu</div>
+        <div class="task">Önerilen bölüm sonuç kartı</div>
+        <div class="task">Hata yönetimi & kullanıcı geri bildirimi</div>
+      </div>
+      <span class="duration-tag">~25 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 07</div>
+      <div class="section-title">Hastane Arama & Harita API'si (Backend)</div>
+      <div class="section-desc">Kullanıcı konumuna göre yakın hastaneleri döndüren API ve Google Places entegrasyonu.</div>
+      <div class="section-tasks">
+        <div class="task">Google Places API entegrasyonu</div>
+        <div class="task">Konum tabanlı hastane arama endpoint'i</div>
+        <div class="task">Hastane filtreleme (bölüme göre)</div>
+        <div class="task">Mesafe hesaplama</div>
+      </div>
+      <span class="duration-tag">~25 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 08</div>
+      <div class="section-title">Harita & Hastane Listesi (Frontend)</div>
+      <div class="section-desc">Yakın hastaneleri harita üzerinde ve kart listesinde gösteren interaktif sayfa.</div>
+      <div class="section-tasks">
+        <div class="task">Google Maps entegrasyonu (Next.js)</div>
+        <div class="task">Hastane marker'ları & bilgi balonu</div>
+        <div class="task">Liste / harita görünüm geçişi</div>
+        <div class="task">Hastane detay kartı tasarımı</div>
+      </div>
+      <span class="duration-tag">~30 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 09</div>
+      <div class="section-title">Randevu Sistemi API'si (Backend)</div>
+      <div class="section-desc">Randevu oluşturma, listeleme, iptal etme ve çakışma kontrolü API'leri.</div>
+      <div class="section-tasks">
+        <div class="task">Appointment CRUD API</div>
+        <div class="task">Müsait saat dilimi kontrolü</div>
+        <div class="task">Randevu çakışma önleme</div>
+        <div class="task">Doktor / bölüm filtreleme</div>
+      </div>
+      <span class="duration-tag">~25 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 10</div>
+      <div class="section-title">Randevu Alma Ekranı (Frontend)</div>
+      <div class="section-desc">Kullanıcının doktor, tarih ve saat seçerek randevu alabileceği adım adım akış.</div>
+      <div class="section-tasks">
+        <div class="task">Doktor seçim adımı UI</div>
+        <div class="task">Takvim & saat seçici</div>
+        <div class="task">Randevu onay / özet ekranı</div>
+        <div class="task">Başarı / hata bildirimi</div>
+      </div>
+      <span class="duration-tag">~25 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 11</div>
+      <div class="section-title">Kullanıcı Dashboard & Randevularım</div>
+      <div class="section-desc">Kullanıcının tüm randevularını, geçmiş sorgularını göreceği ana panel.</div>
+      <div class="section-tasks">
+        <div class="task">Dashboard ana sayfa tasarımı</div>
+        <div class="task">Yaklaşan randevular listesi</div>
+        <div class="task">Geçmiş belirti sorguları</div>
+        <div class="task">Randevu iptal & düzenleme</div>
+      </div>
+      <span class="duration-tag">~25 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 12</div>
+      <div class="section-title">Bildirim Sistemi & E-posta</div>
+      <div class="section-desc">Randevu hatırlatıcıları ve e-posta bildirimi altyapısı.</div>
+      <div class="section-tasks">
+        <div class="task">Django sinyal yapısı (signals)</div>
+        <div class="task">E-posta template tasarımı</div>
+        <div class="task">Celery ile async bildirim</div>
+        <div class="task">Frontend bildirim badge & toast</div>
+      </div>
+      <span class="duration-tag">~20 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 13</div>
+      <div class="section-title">Yönetici Paneli & API Dokümantasyonu</div>
+      <div class="section-desc">Django Admin özelleştirmesi ve Swagger ile API dökümantasyonu.</div>
+      <div class="section-tasks">
+        <div class="task">Django Admin özelleştirme</div>
+        <div class="task">drf-spectacular Swagger kurulumu</div>
+        <div class="task">Hastane & doktor yönetimi</div>
+        <div class="task">Randevu istatistik görünümü</div>
+      </div>
+      <span class="duration-tag">~20 dk</span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-number">Bölüm 14</div>
+      <div class="section-title">Test, Hata Yönetimi & Deployment</div>
+      <div class="section-desc">Projenin test edilmesi, hataların giderilmesi ve yayına alınması.</div>
+      <div class="section-tasks">
+        <div class="task">Django unit testleri</div>
+        <div class="task">Frontend Cypress / manuel test</div>
+        <div class="task">Vercel (Next.js) + Railway (Django) deploy</div>
+        <div class="task">Genel proje özeti & demo</div>
+      </div>
+      <span class="duration-tag">~25 dk</span>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>Hasta Yönetim Sistemi — Web Projesi Şeması · Django + Next.js · 14 Bölüm</p>
+</footer>
+
+</body>
+</html>
